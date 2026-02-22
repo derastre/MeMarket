@@ -4,11 +4,11 @@ import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.Bundle;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.Toolbar;
 import android.text.InputType;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -128,7 +128,12 @@ public class NewProduct extends BaseActivity implements View.OnClickListener {
         HashMap<String,Object> childsUpdate = new HashMap<>();
         FirebaseDatabase database = FirebaseDatabase.getInstance();
         DatabaseReference myRef = database.getReference();
-        Product Product= new Product(name,type,brand,quantity,units);
+        Product Product = new Product();
+        Product.setName(name);
+        Product.setType(type);
+        Product.setBrand(brand);
+        Product.setQuantity(quantity);
+        Product.setUnits(units);
         final String key= myRef.child("products_keys").child(ProductCode).push().getKey();
         childsUpdate.put("/products/" + key,Product);
         childsUpdate.put("/products_keys/" + ProductCode + "/" + key,name);
@@ -229,7 +234,7 @@ public class NewProduct extends BaseActivity implements View.OnClickListener {
     }
 
     private void setUnitsTypesSpinner() {
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,R.layout.support_simple_spinner_dropdown_item,unitsArrayList);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,unitsArrayList);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         productUnitsSpinner.setAdapter(adapter);
     }
@@ -273,13 +278,8 @@ public class NewProduct extends BaseActivity implements View.OnClickListener {
     @Override
     public void onClick(View v) {
         int i = v.getId();
-        switch (i) {
-            case R.id.add_photo_button:
-                takePicture();
-                break;
-            case R.id.productImageInput:
-                takePicture();
-                break;
+        if(i==R.id.add_photo_button || i==R.id.productImageInput){
+            takePicture();
         }
 
     }
@@ -294,17 +294,12 @@ public class NewProduct extends BaseActivity implements View.OnClickListener {
     public boolean onOptionsItemSelected(MenuItem item) {
         //AppBar onClick method
         int i = item.getItemId();
-
-        switch (i) {
-            case R.id.select_button:
-                addProduct();
-                return true;
-
-            default:
-                // If we got here, the user's action was not recognized.
-                // Invoke the superclass to handle it.
-                return super.onOptionsItemSelected(item);
-
+        if (i==R.id.select_button) {
+            addProduct();
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
+
     }
 }

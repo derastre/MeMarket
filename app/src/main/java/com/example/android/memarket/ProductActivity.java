@@ -4,15 +4,15 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Paint;
-import android.support.annotation.Nullable;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.Snackbar;
-import android.support.v4.widget.NestedScrollView;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AlertDialog;
+import androidx.annotation.Nullable;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.core.widget.NestedScrollView;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import android.os.Bundle;
-import android.support.v7.widget.CardView;
-import android.support.v7.widget.Toolbar;
+import androidx.cardview.widget.CardView;
+import androidx.appcompat.widget.Toolbar;
 import android.text.InputType;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -362,17 +362,16 @@ public class ProductActivity extends BaseActivity implements View.OnClickListene
             final StorageReference storageRef = storage.getReference().child("images").child(id);
             TextView textView;
             textView = (TextView) findViewById(R.id.productName);
-            textView.setText(mProduct.Name);
+            textView.setText(mProduct.getName());
             textView = (TextView) findViewById(R.id.productType);
-            textView.setText(mProduct.Type);
+            textView.setText(mProduct.getType());
             textView = (TextView) findViewById(R.id.productBrand);
-            textView.setText(mProduct.Brand);
+            textView.setText(mProduct.getBrand());
             textView = (TextView) findViewById(R.id.productQuantity);
-            String Qty = mProduct.Quantity + " " + mProduct.Units;
+            String Qty = mProduct.getQuantity() + " " + mProduct.getUnits();
             textView.setText(Qty);
             ImageView productImage = (ImageView) findViewById(R.id.productImage);
             Glide.with(this)
-                    .using(new FirebaseImageLoader())
                     .load(storageRef)
                     .into(productImage);
             findViewById(R.id.scroll_group_view).setVisibility(View.VISIBLE);
@@ -461,7 +460,7 @@ public class ProductActivity extends BaseActivity implements View.OnClickListene
             AlertDialog dialog;
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle(R.string.update_price);
-            builder.setMessage(mProduct.Name);
+            builder.setMessage(mProduct.getName());
 
             // Set up the input
             final EditText input = new EditText(this);
@@ -514,7 +513,7 @@ public class ProductActivity extends BaseActivity implements View.OnClickListene
             AlertDialog dialog;
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle(R.string.offer_text);
-            builder.setMessage(mProduct.Name);
+            builder.setMessage(mProduct.getName());
 
             // Set up the input
             final EditText input = new EditText(this);
@@ -586,13 +585,13 @@ public class ProductActivity extends BaseActivity implements View.OnClickListene
                             Long date = System.currentTimeMillis();
                             Purchase purchase =
                                     new Purchase(mProduct.getId(),
-                                            mProduct.Name, mProduct.Type,
+                                            mProduct.getName(), mProduct.getType(),
                                             mStore.getId(),
                                             date,
                                             qty,
                                             mProduct.getCurrentPrice(),
                                             mProduct.getCurrentOffer(),
-                                            mProduct.getOffer());
+                                            mProduct.isOffer());
                             saveRegisterProductLocally(purchase);
                             Snackbar.make(findViewById(R.id.placeSnackBar), getString(R.string.purchase_added_snackbar), Snackbar.LENGTH_LONG)
                                     .setAction(R.string.undo_snackbar_button, new View.OnClickListener() {
@@ -756,29 +755,22 @@ public class ProductActivity extends BaseActivity implements View.OnClickListene
     @Override
     public void onClick(View v) {
         int i = v.getId();
-        switch (i) {
-            case R.id.scan_fab:
-                scan_barcode();
-                break;
-            case R.id.add_purchase_fab:
-                addPurchase();
-                break;
-            case R.id.update_price_button:
-                if (findViewById(R.id.on_sale_button).getVisibility() == View.VISIBLE) {
-                    updatePriceFirebase();
-                } else markAsOnSaleFirebase();
-                break;
-            case R.id.compare_price_button:
-                comparePrices();
-                break;
-            case R.id.view_history_button:
-                purchasesHistoryFirebase();
-                break;
-            case R.id.on_sale_button:
-                markAsOnSaleFirebase();
-                break;
+        if (i==R.id.scan_fab) {
+            scan_barcode();
+        } else if (i==R.id.add_purchase_fab) {
+            addPurchase();
+        } else if (i==R.id.update_price_button) {
+            if (findViewById(R.id.on_sale_button).getVisibility() == View.VISIBLE) {
+                updatePriceFirebase();
+            } else markAsOnSaleFirebase();
+        } else if (i==R.id.compare_price_button) {
+            comparePrices();
+        }else if (i==R.id.view_history_button) {
+            purchasesHistoryFirebase();
+        }else if (i == R.id.on_sale_button) {
+            markAsOnSaleFirebase();
         }
-
+        
     }
 
     @Override
@@ -791,18 +783,15 @@ public class ProductActivity extends BaseActivity implements View.OnClickListene
     public boolean onOptionsItemSelected(MenuItem item) {
         //AppBar onClick method
         int i = item.getItemId();
-
-        switch (i) {
-            case R.id.my_cart_button:
-                if (mUserId != null) {
-                    startActivity(new Intent(this, MyCart.class).putExtra(USER_ID, mUserId));
-                }
-            default:
-                // If we got here, the user's action was not recognized.
-                // Invoke the superclass to handle it.
-                return super.onOptionsItemSelected(item);
-
+        if (i==R.id.my_cart_button){
+            if (mUserId != null) {
+                startActivity(new Intent(this, MyCart.class).putExtra(USER_ID, mUserId));
+            }
+        }else{
+            return super.onOptionsItemSelected(item);
         }
+        return true;
+
     }
 
     @Override

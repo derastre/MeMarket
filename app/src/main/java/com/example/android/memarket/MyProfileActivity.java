@@ -3,10 +3,10 @@ package com.example.android.memarket;
 
 import android.content.Intent;
 import android.net.Uri;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.Bundle;
-import android.support.v7.app.ActionBar;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.widget.Toolbar;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -111,7 +111,7 @@ public class MyProfileActivity extends BaseActivity implements GoogleApiClient.O
     private void signOut() {
         FirebaseUser user = mAuth.getCurrentUser();
         if (user!=null) {
-            List providers = user.getProviders();
+            List providers = user.getProviderData();
             if (providers != null) {
                 String provider = providers.get(0).toString();
                 String google = "google.com";
@@ -162,7 +162,6 @@ public class MyProfileActivity extends BaseActivity implements GoogleApiClient.O
                         .placeholder(R.drawable.default_avatar)
                         .error(R.drawable.error)
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
-                        .animate(R.anim.fade_in)
                         .centerCrop()
                         .into(profileAvatar);
             }else profileAvatar.setVisibility(View.GONE);

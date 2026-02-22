@@ -3,14 +3,17 @@ package com.example.android.memarket;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.design.widget.BottomSheetBehavior;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.ActionBar;
+import androidx.annotation.NonNull
+;
+import androidx.annotation.Nullable;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.ActionBar;
 import android.os.Bundle;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.app.AlertDialog
+;
+import androidx.appcompat.widget.Toolbar
+;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -75,18 +78,13 @@ public class MyCart extends BaseActivity implements View.OnClickListener {
         behavior.setBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View view, int i) {
-                switch (i) {
-                    case BottomSheetBehavior.STATE_COLLAPSED:
-                        hideBottomItems();
-                        break;
-                    case BottomSheetBehavior.STATE_EXPANDED:
-                        showBottomItems();
-                        break;
-                    case BottomSheetBehavior.STATE_DRAGGING:
-                        showBottomItems();
-                        break;
-                }
-
+                if (i == BottomSheetBehavior.STATE_COLLAPSED){
+                    hideBottomItems();
+                } else if (i == BottomSheetBehavior.STATE_EXPANDED) {
+                    showBottomItems();
+                } else if (i == BottomSheetBehavior.STATE_DRAGGING) {
+                    showBottomItems();
+                }                
             }
 
             @Override
@@ -341,10 +339,8 @@ public class MyCart extends BaseActivity implements View.OnClickListener {
     @Override
     public void onClick(View v) {
         int i = v.getId();
-        switch (i) {
-            case R.id.my_cart_gridlayout:
-                expandBottomSheet();
-                break;
+        if(i==R.id.my_cart_gridlayout){
+            expandBottomSheet();
         }
     }
 
@@ -358,20 +354,14 @@ public class MyCart extends BaseActivity implements View.OnClickListener {
     public boolean onOptionsItemSelected(MenuItem item) {
         //AppBar onClick method
         int i = item.getItemId();
-
-        switch (i) {
-            case R.id.done_button:
-                addPurchase();
-                return true;
-
-            case R.id.clear_button:
-                clearCart();
-                return true;
-
-            default:
-                // If we got here, the user's action was not recognized.
-                // Invoke the superclass to handle it.
-                return super.onOptionsItemSelected(item);
+        if(i==R.id.done_button){
+            addPurchase();
+            return true;
+        } else if (i==R.id.clear_button) {
+            clearCart();
+            return true;
+        }else {
+            return super.onOptionsItemSelected(item);
         }
     }
 

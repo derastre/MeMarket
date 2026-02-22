@@ -2,8 +2,8 @@ package com.example.android.memarket;
 
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.support.v7.app.ActionBar;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.widget.Toolbar;
 import android.view.Gravity;
 import android.widget.GridLayout;
 import android.widget.TextView;
@@ -134,8 +134,7 @@ public class purchaseHistory extends BaseActivity {
                 c++;
             }
             titleText = new TextView(this);
-            switch (c) {
-                case 0:
+            if(c== 0){
                     if (r == 0) {
                         titleText.setText(timeStamp.get(r));
                     } else {
@@ -143,22 +142,19 @@ public class purchaseHistory extends BaseActivity {
                         String sdate = getDate(ndate, "dd/MM/yyyy hh:mm");
                         titleText.setText(sdate);
                     }
-                    break;
-                case 1:
+            } else if (c == 1){
                     titleText.setText(companiesNameList.get(r));
-                    break;
-                case 2:
+            } else if (c == 2){
                     titleText.setText(storeNameList.get(r));
-                    break;
-                case 3:
+            } else if (c == 3){
                     if (r == 0) {
                         titleText.setText(priceList.get(r));
                     } else {
                         Float number = Float.parseFloat(priceList.get(r));
                         titleText.setText(NumberFormat.getCurrencyInstance().format(number));
                     }
-                    break;
-            }
+                }
+            
 
             gridLayout.addView(titleText, i);
             GridLayout.LayoutParams param = new GridLayout.LayoutParams();

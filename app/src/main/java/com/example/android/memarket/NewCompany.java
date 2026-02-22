@@ -1,10 +1,10 @@
 package com.example.android.memarket;
 
 import android.content.DialogInterface;
-import android.support.v7.app.ActionBar;
+import androidx.appcompat.app.ActionBar;
 import android.os.Bundle;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.Toolbar;
 import android.text.InputType;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -127,7 +127,7 @@ public class NewCompany extends BaseActivity {
     }
 
     private void setCompaniesTypeSpinner() {
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,R.layout.support_simple_spinner_dropdown_item,companyTypesArrayList);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,companyTypesArrayList);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         companyTypeSpinner.setAdapter(adapter);
     }
@@ -178,17 +178,11 @@ public class NewCompany extends BaseActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         //AppBar onClick method
         int i = item.getItemId();
-
-        switch (i) {
-            case R.id.select_button:
-                addCompany();
-                return true;
-
-            default:
-                // If we got here, the user's action was not recognized.
-                // Invoke the superclass to handle it.
-                return super.onOptionsItemSelected(item);
-
+        if(i==R.id.select_button){
+            addCompany();
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
     }
 }

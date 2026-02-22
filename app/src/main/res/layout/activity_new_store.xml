@@ -7,7 +7,8 @@
     android:orientation="vertical"
     tools:context="com.example.android.memarket.NewStore">
 
-    <android.support.v7.widget.Toolbar
+    <androidx.appcompat.widget.Toolbar
+
         android:id="@+id/new_store_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
@@ -39,7 +40,7 @@
             android:orientation="vertical">
 
 
-            <android.support.design.widget.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/storeName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -47,7 +48,7 @@
                 app:hintEnabled="true"
                 android:inputType="text" />
 
-            <android.support.design.widget.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/storeAddress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -55,7 +56,7 @@
                 app:hintEnabled="true"
                 android:inputType="textMultiLine" />
 
-            <android.support.design.widget.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/storePhone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

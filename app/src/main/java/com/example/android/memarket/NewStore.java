@@ -1,9 +1,10 @@
 package com.example.android.memarket;
 
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.widget.Toolbar
+;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -83,18 +84,13 @@ public class NewStore extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         //AppBar onClick method
         int i = item.getItemId();
-
-        switch (i) {
-            case R.id.select_button:
-                addStore();
-                return true;
-
-            default:
-                // If we got here, the user's action was not recognized.
-                // Invoke the superclass to handle it.
-                return super.onOptionsItemSelected(item);
-
+        if (i==R.id.select_button) {
+            addStore();
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
+
     }
 
 }

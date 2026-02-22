@@ -7,7 +7,8 @@
     android:orientation="vertical"
     tools:context="com.example.android.memarket.StoresActivity">
 
-    <android.support.v7.widget.Toolbar
+    <androidx.appcompat.widget.Toolbar
+
         android:id="@+id/stores_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
@@ -38,7 +39,7 @@
 
     </ListView>
 
-    <android.support.design.widget.FloatingActionButton
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/add_store_fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

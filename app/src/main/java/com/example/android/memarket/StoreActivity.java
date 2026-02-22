@@ -2,9 +2,10 @@ package com.example.android.memarket;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.support.v7.app.ActionBar;
+import androidx.appcompat.app.ActionBar;
 import android.os.Bundle;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.widget.Toolbar
+;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -88,16 +89,13 @@ public class StoreActivity extends BaseActivity implements View.OnClickListener{
         //AppBar onClick method
         int i = item.getItemId();
 
-        switch (i) {
-            case R.id.select_button:
-                selectStore();
-                return true;
-
-            default:
+        if (i == R.id.select_button) {
+            selectStore();
+            return true;
+        } else {              
                 // If we got here, the user's action was not recognized.
                 // Invoke the superclass to handle it.
                 return super.onOptionsItemSelected(item);
-
         }
     }
 
@@ -110,10 +108,8 @@ public class StoreActivity extends BaseActivity implements View.OnClickListener{
     @Override
     public void onClick(View v){
         int i = v.getId();
-        switch (i) {
-            case R.id.select_store_button:
-                selectStore();
-                break;
+        if (i == R.id.select_store_button) {          
+                selectStore();               
         }
     }
 }

@@ -3,8 +3,9 @@ package com.example.android.memarket;
 
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.support.v7.app.ActionBar;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.widget.Toolbar
+;
 import android.view.Gravity;
 import android.widget.GridLayout;
 import android.widget.TextView;
@@ -121,22 +122,20 @@ public class comparePricesActivity extends BaseActivity {
                 c++;
             }
             titleText = new TextView(this);
-            switch (c) {
-                case 0:
-                    titleText.setText(companiesNameList.get(r));
-                    break;
-                case 1:
-                    titleText.setText(storeNameList.get(r));
-                    break;
-                case 2:
-                    if (r == 0) {
-                        titleText.setText(priceList.get(r));
-                    } else {
-                        Float number = Float.parseFloat(priceList.get(r));
-                        titleText.setText(NumberFormat.getCurrencyInstance().format(number));
-                    }
-                    break;
+            if (c == 0) {
+                titleText.setText(companiesNameList.get(r));
+            } else if (c == 1) {
+                titleText.setText(storeNameList.get(r));
+            }else if (c == 2) {
+                if (r == 0) {
+                    titleText.setText(priceList.get(r));
+                } else {
+                    Float number = Float.parseFloat(priceList.get(r));
+                    titleText.setText(NumberFormat.getCurrencyInstance().format(number));
+                }
             }
+               
+            
 
             gridLayout.addView(titleText, i);
             GridLayout.LayoutParams param = new GridLayout.LayoutParams();
